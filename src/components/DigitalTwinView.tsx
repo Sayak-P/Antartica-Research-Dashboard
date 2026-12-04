@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Layers, Activity, Cpu, ShieldCheck, Thermometer, Zap, Eye } from 'lucide-react';
 import { StationData, TwinModule } from '../types';
-import StatusBadge from './StatusBadge';
 
 interface DigitalTwinViewProps {
   station: StationData;
@@ -187,7 +186,6 @@ export default function DigitalTwinView({ station }: DigitalTwinViewProps) {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Module Inspector
               </span>
-              <StatusBadge status={selectedModule?.status || 'Optimal'} size="sm" />
             </div>
 
             <h3 className="text-base font-bold text-slate-900 mb-1">

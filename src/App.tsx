@@ -9,7 +9,6 @@ import {
   AnalyticsView,
   SimulationsView,
   AlertsView,
-  ReportsView,
   SettingsView,
 } from './components/OtherViews';
 
@@ -18,8 +17,18 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-50/70 text-slate-800 flex flex-col font-sans selection:bg-sky-200 selection:text-sky-900">
-        <div className="flex flex-1 relative">
+      <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col font-sans selection:bg-sky-600 selection:text-white relative overflow-x-hidden">
+        {/* High Quality Snowy Polar Region Background Image (antartica_image.png) with Low Opacity */}
+        <div className="fixed inset-0 z-0 pointer-events-none">
+          <img
+            src="/antartica_image.png"
+            alt="Snowy Polar Landscape Background"
+            className="w-full h-full object-cover object-center opacity-20 filter saturate-90 contrast-110 scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-100/75 via-slate-50/85 to-slate-100/90" />
+        </div>
+
+        <div className="flex flex-1 relative z-10">
           {/* Dynamic Left Sidebar */}
           <Sidebar
             isOpen={isMobileSidebarOpen}
@@ -43,7 +52,6 @@ export default function App() {
                 <Route path="/analytics" element={<AnalyticsView />} />
                 <Route path="/simulations" element={<SimulationsView />} />
                 <Route path="/alerts" element={<AlertsView />} />
-                <Route path="/reports" element={<ReportsView />} />
                 <Route path="/settings" element={<SettingsView />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>

@@ -116,11 +116,12 @@ def station_alerts(request, pk=None):
 def simulate_scenario(request, pk):
     """POST /api/stations/{id}/simulate/"""
     station = get_object_or_404(Station, id=pk.lower())
-    scenario = request.data.get('scenario', 'Generator Failure')
+    payload = request.data if request.data else {'scenario': 'Generator Failure'}
     
-    simulation_result = run_what_if_simulation(station, scenario)
+    simulation_result = run_what_if_simulation(station, payload)
     return Response({
         "stationId": station.id,
         "stationName": station.name,
         "result": simulation_result
     })
+

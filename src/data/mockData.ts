@@ -1,6 +1,6 @@
 import { StationData, QuickAccessItem, StationAlert } from '../types';
 
-export const HERO_BANNER_IMAGE = 'https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&w=1920&q=80';
+export const HERO_BANNER_IMAGE = '/antartica_image.png';
 
 export const STATIONS: Record<'maitri' | 'bharati', StationData> = {
   maitri: {

@@ -18,7 +18,7 @@ export default function QuickAccessCard({ item, onClick }: QuickAccessCardProps)
       case 'Package':
         return <Package className="w-5 h-5 text-indigo-600" />;
       case 'Bell':
-        return <Bell className="w-5 h-5 text-rose-500" />;
+        return <Bell className="w-5 h-5 text-rose-600" />;
       default:
         return <Zap className="w-5 h-5 text-sky-600" />;
     }
@@ -27,15 +27,15 @@ export default function QuickAccessCard({ item, onClick }: QuickAccessCardProps)
   const getIconBg = (name: QuickAccessItem['iconName']) => {
     switch (name) {
       case 'Zap':
-        return 'bg-amber-50 border-amber-100';
+        return 'bg-amber-50 border-amber-300';
       case 'CloudSnow':
-        return 'bg-sky-50 border-sky-100';
+        return 'bg-sky-50 border-sky-300';
       case 'Package':
-        return 'bg-indigo-50 border-indigo-100';
+        return 'bg-indigo-50 border-indigo-300';
       case 'Bell':
-        return 'bg-rose-50 border-rose-100';
+        return 'bg-rose-50 border-rose-300';
       default:
-        return 'bg-sky-50 border-sky-100';
+        return 'bg-sky-50 border-sky-300';
     }
   };
 
@@ -43,7 +43,7 @@ export default function QuickAccessCard({ item, onClick }: QuickAccessCardProps)
     <div
       id={`quick-access-${item.id}`}
       onClick={() => onClick?.(item)}
-      className="group relative bg-white rounded-2xl border border-sky-100/90 p-5 shadow-sm hover:shadow-md hover:border-sky-300 transition-all duration-200 cursor-pointer flex flex-col justify-between"
+      className="group relative bg-white border border-slate-200 p-5 hover:border-sky-500 shadow-xs transition-all duration-200 cursor-pointer flex flex-col justify-between"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -55,27 +55,27 @@ export default function QuickAccessCard({ item, onClick }: QuickAccessCardProps)
       <div>
         <div className="flex items-center justify-between mb-4">
           <div
-            className={`w-11 h-11 rounded-xl flex items-center justify-center border ${getIconBg(
+            className={`w-10 h-10 flex items-center justify-center border ${getIconBg(
               item.iconName
             )}`}
           >
             {getIcon(item.iconName)}
           </div>
-          <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-sky-600 group-hover:text-white transition-colors">
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          <div className="w-8 h-8 bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-500 group-hover:bg-sky-600 group-hover:text-white group-hover:border-sky-700 transition-colors">
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
 
-        <h3 className="text-base font-semibold text-slate-800 tracking-tight mb-1 group-hover:text-sky-700 transition-colors">
+        <h3 className="text-base font-bold text-slate-900 tracking-tight uppercase font-mono mb-1 group-hover:text-sky-700 transition-colors">
           {item.title}
         </h3>
-        <p className="text-sm text-slate-500 leading-relaxed">
+        <p className="text-xs text-slate-600 leading-relaxed">
           {item.description}
         </p>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 group-hover:text-sky-600">
-        <span className="font-medium">Open telemetry view</span>
+      <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 font-mono group-hover:text-sky-700">
+        <span className="font-bold">TELEMETRY VIEW</span>
         <span>→</span>
       </div>
     </div>

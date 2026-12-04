@@ -28,85 +28,83 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="space-y-12 pb-16">
-      {/* 1. HERO SECTION */}
+    <div className="space-y-10 pb-16 font-sans">
+      {/* 1. HERO SECTION - Sharp Pointy Minimal Container (Light Mode) */}
       <section
         id="hero-section"
-        className="relative rounded-3xl overflow-hidden shadow-sm border border-sky-100/80 bg-slate-900 min-h-[340px] flex items-center"
+        className="relative border border-slate-200 bg-white min-h-[320px] flex items-center overflow-hidden shadow-xs"
       >
-        {/* Antarctic Background Image with Subtle Polar Overlay */}
+        {/* Antarctic Background Image with Subtle Light Overlay */}
         <img
           src={HERO_BANNER_IMAGE}
           alt="Antarctic Landscape"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-center brightness-90 saturate-75"
+          className="absolute inset-0 w-full h-full object-cover object-center brightness-95 saturate-75"
         />
 
-        {/* Crisp Icy Gradient Overlay for High Contrast Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/65 to-sky-950/40" />
+        {/* Crisp Light Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/40" />
 
         {/* Hero Content */}
-        <div className="relative z-10 p-8 sm:p-12 max-w-2xl text-white space-y-4">
-          {/* Subtle Tag */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 backdrop-blur-md border border-sky-400/30 text-sky-200 text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-sky-300" />
+        <div className="relative z-10 p-8 sm:p-12 max-w-2xl text-slate-900 space-y-4">
+          {/* Tag */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 border border-sky-300 text-sky-800 text-xs font-mono font-bold tracking-wider uppercase">
+            <Sparkles className="w-3.5 h-3.5 text-sky-600" />
             <span>National Centre for Polar and Ocean Research</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight font-mono uppercase">
             Monitor India’s Antarctic Research Stations
           </h1>
 
-          <p className="text-base sm:text-lg text-sky-100/90 font-normal leading-relaxed">
-            Select a station to view its infrastructure, energy, environmental and operational data.
+          <p className="text-sm sm:text-base text-slate-700 font-normal leading-relaxed">
+            Select a station to view its infrastructure, energy, environmental and operational telemetry data.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-sky-200/80">
-            <span className="flex items-center gap-1.5 bg-slate-800/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-sky-400/20">
-              <Activity className="w-3.5 h-3.5 text-emerald-400" />
-              2 Permanent Stations Active
+          <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-slate-800 font-mono font-bold">
+            <span className="flex items-center gap-1.5 bg-white/90 px-3 py-1.5 border border-slate-300 shadow-2xs">
+              <Activity className="w-3.5 h-3.5 text-emerald-600" />
+              2 PERMANENT STATIONS ACTIVE
             </span>
-            <span className="flex items-center gap-1.5 bg-slate-800/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-sky-400/20">
-              <Compass className="w-3.5 h-3.5 text-sky-400" />
-              East Antarctica Territory
+            <span className="flex items-center gap-1.5 bg-white/90 px-3 py-1.5 border border-slate-300 shadow-2xs">
+              <Compass className="w-3.5 h-3.5 text-sky-600" />
+              EAST ANTARCTICA TERRITORY
             </span>
           </div>
         </div>
       </section>
 
       {/* 2. STATION SELECTION SECTION */}
-      <section id="station-selection-section" className="space-y-6">
+      <section id="station-selection-section" className="space-y-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              Select a Station
-            </h2>
-          </div>
-          <p className="text-sm text-slate-500">
-            Choose a research station to continue.
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight uppercase font-mono border-l-3 border-sky-600 pl-3">
+            Select a Station
+          </h2>
+          <p className="text-xs text-slate-600 mt-1">
+            Choose a research station to launch live telemetry dashboard.
           </p>
         </div>
 
         {/* Two Large Station Cards Side-by-Side */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <StationCard station={stations.maitri} />
           <StationCard station={stations.bharati} />
         </div>
       </section>
 
       {/* 3. QUICK ACCESS SECTION */}
-      <section id="quick-access-section" className="space-y-6">
+      <section id="quick-access-section" className="space-y-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight uppercase font-mono border-l-3 border-sky-600 pl-3">
             Quick Access
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-xs text-slate-600 mt-1">
             Instant insights across common polar telemetry channels.
           </p>
         </div>
 
         {/* Four Simple Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {QUICK_ACCESS_ITEMS.map((item) => (
             <QuickAccessCard
               key={item.id}
@@ -120,12 +118,12 @@ export default function HomePage() {
       {/* 4. FOOTER */}
       <footer
         id="app-home-footer"
-        className="pt-10 mt-12 border-t border-sky-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500"
+        className="pt-8 mt-12 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 font-mono"
       >
         <p className="text-center sm:text-left">
           AntarcticTwin — Digital monitoring platform for Indian Antarctic research stations.
         </p>
-        <div className="flex items-center gap-4 text-slate-400">
+        <div className="flex items-center gap-4 text-slate-500">
           <span>Telemetry Protocol v4.2</span>
           <span>•</span>
           <span>ISEA 45th Expedition</span>

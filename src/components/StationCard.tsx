@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
-import { ThermometerSnowflake, Wind, ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { StationData } from '../types';
-import StatusBadge from './StatusBadge';
 
 interface StationCardProps {
   station: StationData;
@@ -13,10 +12,10 @@ export default function StationCard({ station }: StationCardProps) {
   return (
     <div
       id={`station-card-${station.id}`}
-      className="group relative bg-white rounded-2xl border border-sky-100/90 shadow-sm hover:shadow-md hover:border-sky-300 transition-all duration-300 overflow-hidden flex flex-col"
+      className="group relative bg-white border border-slate-200 hover:border-sky-500 shadow-xs transition-all duration-300 flex flex-col"
     >
       {/* Image container */}
-      <div className="relative h-56 w-full overflow-hidden bg-sky-100">
+      <div className="relative h-56 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
         <img
           src={station.image}
           alt={station.name}
@@ -26,69 +25,35 @@ export default function StationCard({ station }: StationCardProps) {
               (e.currentTarget as HTMLImageElement).src = 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Bharati_permanent_Antarctic_research_station.jpg';
             }
           }}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+          className="w-full h-full object-cover brightness-95 group-hover:scale-105 transition-transform duration-500 ease-out"
         />
-        {/* Subtle ice gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/10 to-transparent" />
+        {/* Subtle gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
 
         {/* Top badges */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-white/90 text-slate-800 backdrop-blur-sm shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono font-bold bg-white/90 text-sky-800 border border-slate-300 uppercase">
             <Compass className="w-3.5 h-3.5 text-sky-600" />
             <span>{station.region}</span>
           </span>
-          <StatusBadge status={station.status} />
         </div>
 
         {/* Name overlay on bottom of image */}
         <div className="absolute bottom-4 left-4 right-4">
-          <h3 className="text-xl font-bold text-white tracking-tight drop-shadow-sm">
+          <h3 className="text-xl font-extrabold text-white tracking-tight uppercase font-mono drop-shadow-sm">
             {station.name}
           </h3>
-          <p className="text-xs text-sky-100/90 font-medium">
+          <p className="text-xs text-slate-200 font-mono mt-0.5 font-medium">
             {station.coordinates}
           </p>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-        <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">
+      <div className="p-5 flex-1 flex flex-col justify-between space-y-4 text-slate-700">
+        <p className="text-xs leading-relaxed text-slate-600 line-clamp-3">
           {station.description}
         </p>
-
-        {/* Key Metrics Grid */}
-        <div className="grid grid-cols-2 gap-3 pt-2">
-          {/* Temperature */}
-          <div className="bg-sky-50/70 border border-sky-100 rounded-xl p-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
-              <ThermometerSnowflake className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="block text-[11px] font-medium text-slate-500 uppercase tracking-wider">
-                Temperature
-              </span>
-              <span className="text-lg font-bold text-slate-800">
-                {station.temperature}°C
-              </span>
-            </div>
-          </div>
-
-          {/* Wind Speed */}
-          <div className="bg-sky-50/70 border border-sky-100 rounded-xl p-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
-              <Wind className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="block text-[11px] font-medium text-slate-500 uppercase tracking-wider">
-                Wind Speed
-              </span>
-              <span className="text-lg font-bold text-slate-800">
-                {station.windSpeed} km/h
-              </span>
-            </div>
-          </div>
-        </div>
 
         {/* Action Button */}
         <div className="pt-2">
@@ -96,10 +61,10 @@ export default function StationCard({ station }: StationCardProps) {
             id={`btn-view-${station.id}`}
             type="button"
             onClick={() => navigate(`/stations/${station.id}`)}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600 text-white font-medium text-sm hover:bg-sky-700 active:bg-sky-800 transition-colors duration-200 shadow-sm hover:shadow"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-mono font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer border border-sky-700"
           >
-            <span>View Station</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <span>VIEW STATION</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
       </div>

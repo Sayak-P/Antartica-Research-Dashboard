@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Bell, User, Radio, Menu, X, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { Bell, Radio, Menu, X, CheckCircle2 } from 'lucide-react';
 import { MOCK_ALERTS } from '../data/mockData';
 
 interface HeaderProps {
@@ -29,7 +29,7 @@ export default function Header({
   return (
     <header
       id="main-app-header"
-      className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-sky-100/90 h-16 px-4 sm:px-6 flex items-center justify-between transition-colors"
+      className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 h-16 px-4 sm:px-6 flex items-center justify-between text-slate-900 shadow-xs"
     >
       {/* Left side: Mobile Toggle & Page Title */}
       <div className="flex items-center gap-3 sm:gap-4">
@@ -38,7 +38,7 @@ export default function Header({
           type="button"
           onClick={onToggleMobileSidebar}
           aria-label="Toggle navigation menu"
-          className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-sky-50 transition-colors"
+          className="lg:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-300 transition-colors"
         >
           {isMobileSidebarOpen ? (
             <X className="w-5 h-5 text-slate-700" />
@@ -49,11 +49,11 @@ export default function Header({
 
         {/* Title */}
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-sky-600 flex items-center justify-center text-white shadow-xs">
+          <div className="w-8 h-8 bg-sky-600 border border-sky-700 flex items-center justify-center text-white">
             <Radio className="w-4 h-4" />
           </div>
           <div>
-            <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-none">
+            <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-none uppercase font-mono">
               Antarctic Digital Twin
             </h1>
             <span className="hidden sm:inline-block text-[11px] text-slate-500 font-medium mt-0.5">
@@ -63,9 +63,8 @@ export default function Header({
         </div>
       </div>
 
-      {/* Right side: Notification, User Profile */}
+      {/* Right side: Notification */}
       <div className="flex items-center gap-3 sm:gap-4">
-
         {/* Notification Icon & Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
@@ -78,81 +77,62 @@ export default function Header({
               }
             }}
             aria-label="Notifications"
-            className="relative p-2 rounded-xl text-slate-600 hover:text-sky-700 hover:bg-sky-50 transition-colors"
+            className="relative p-2 text-slate-700 hover:text-sky-700 hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer"
           >
             <Bell className="w-5 h-5" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
+              <span className="absolute top-1 right-1 flex h-2 w-2 bg-rose-500" />
             )}
           </button>
 
           {/* Notifications Dropdown Popover */}
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-sky-100 shadow-xl p-4 z-50 text-left">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-300 shadow-xl p-4 z-50 text-left">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                 <div className="flex items-center gap-2">
                   <Bell className="w-4 h-4 text-sky-600" />
-                  <span className="text-sm font-semibold text-slate-900">
+                  <span className="text-xs font-bold text-slate-900 font-mono uppercase tracking-wider">
                     Station Telemetry Alerts
                   </span>
                 </div>
-                <span className="text-xs text-slate-500">Live feed</span>
+                <span className="text-[10px] text-emerald-600 font-mono font-bold">LIVE FEED</span>
               </div>
 
               <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto mt-2">
                 {MOCK_ALERTS.map((alert) => (
-                  <div key={alert.id} className="py-2.5 px-1 hover:bg-sky-50/50 rounded-lg transition-colors">
+                  <div key={alert.id} className="py-2.5 px-2 hover:bg-slate-50 transition-colors">
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-semibold text-slate-800">
+                      <span className="font-bold text-sky-700 font-mono uppercase">
                         {alert.stationName}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[10px] text-slate-500 font-mono">
                         {alert.timestamp}
                       </span>
                     </div>
-                    <p className="text-xs font-medium text-slate-700">
+                    <p className="text-xs font-semibold text-slate-800">
                       {alert.title}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-[11px] text-slate-600 mt-0.5">
                       {alert.message}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between text-xs text-sky-600">
-                <span className="flex items-center gap-1 font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> All systems monitored
+              <div className="pt-3 mt-2 border-t border-slate-200 flex items-center justify-between text-xs text-sky-700 font-mono">
+                <span className="flex items-center gap-1 font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> MONITORED
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowNotifications(false)}
-                  className="text-slate-500 hover:text-slate-800"
+                  className="text-slate-500 hover:text-slate-900 cursor-pointer uppercase font-bold"
                 >
-                  Dismiss
+                  DISMISS
                 </button>
               </div>
             </div>
           )}
-        </div>
-
-        {/* User Profile */}
-        <div
-          id="user-profile-widget"
-          className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-slate-200"
-        >
-          <div className="w-8 h-8 rounded-full bg-sky-100 border border-sky-200 flex items-center justify-center text-sky-700 font-semibold text-xs shadow-xs">
-            <User className="w-4 h-4 text-sky-700" />
-          </div>
-          <div className="hidden md:block text-left">
-            <div className="text-xs font-semibold text-slate-800 leading-tight">
-              Dr. A. Sharma
-            </div>
-            <div className="text-[11px] text-slate-500 leading-tight">
-              Polar Missions Lead
-            </div>
-          </div>
-          <ChevronDown className="hidden md:block w-3.5 h-3.5 text-slate-400" />
         </div>
       </div>
     </header>
