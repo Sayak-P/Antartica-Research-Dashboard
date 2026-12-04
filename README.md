@@ -1,6 +1,6 @@
 # ❄️ Antarctic Digital Twin
 
-![Antarctic Digital Twin](https://capsule-render.vercel.app/api?type=waving&color=0:061A2B,50:075985,100:38BDF8&height=220&section=header&text=ANTARCTIC%20DIGITAL%20TWIN&fontSize=38&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Monitoring%20India's%20Polar%20Research%20Stations&descSize=16&descAlignY=58)
+![Antarctic Digital Twin](https://capsule-render.vercel.app/api?type=waving&color=0:061A2B,50:075985,100:38BDF8&height=220&section=header&text=ANTARCTIC%20DIGITAL%20TWIN&fontSize=38&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Monitoring%20India's%20Polar%20Research%20Stations&descSize=15&descAlignY=58)
 
 <div align="center">
 
@@ -11,7 +11,7 @@ A full-stack digital twin monitoring platform for **Maitri** and **Bharati** —
 [![Live Demo](https://img.shields.io/badge/🚀_LIVE_DEMO-Visit_Project-0EA5E9?style=for-the-badge)](https://antarctic-digital-twin-ax8d.onrender.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Sayak-P/Antartica-Research-Dashboard)
 
-<br/>
+<br>
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -28,15 +28,9 @@ A full-stack digital twin monitoring platform for **Maitri** and **Bharati** —
 
 **Antarctic Digital Twin** is a full-stack monitoring platform designed to provide a digital representation of India's Antarctic research stations — **Maitri and Bharati**.
 
-The platform combines a modern React frontend with a Django REST Framework backend to provide:
+The platform combines a modern React frontend with a Django REST Framework backend to provide telemetry visualization, station status monitoring, and AI-assisted insights.
 
-- 📡 Telemetry data visualization
-- 🛰️ Research station status monitoring
-- 🤖 AI-assisted insights using Google's GenAI SDK
-- 🌐 Centralized digital monitoring interface
-- 🔗 REST API-based frontend and backend communication
-
-The goal is to make Antarctic station information easier to visualize, monitor, and understand through a unified digital environment.
+It aims to make Antarctic station information easier to visualize, monitor, and understand through a centralized digital interface.
 
 ---
 
@@ -46,22 +40,20 @@ The goal is to make Antarctic station information easier to visualize, monitor, 
 |:---|:---|
 | 📡 Telemetry Visualization | Visual representation of station telemetry data |
 | 🛰️ Station Monitoring | Monitoring interface for Maitri and Bharati |
-| 🤖 AI-Assisted Insights | AI-assisted functionality using Google GenAI SDK |
-| 🖥️ Digital Twin Dashboard | Centralized interface for station monitoring |
-| 🔐 Authentication | JWT-based authentication using SimpleJWT |
+| 🤖 AI-Assisted Insights | AI-assisted functionality using Google's GenAI SDK |
+| 🖥️ Digital Twin Dashboard | Centralized Antarctic station monitoring interface |
 | 🔗 REST API Integration | Communication between React and Django |
+| 🔐 Authentication | JWT-based authentication using SimpleJWT |
 
 ---
 
 ## 🏔️ Research Stations
 
-<div align="center">
+The platform focuses on India's two Antarctic research stations:
 
 | 🇮🇳 Maitri | 🇮🇳 Bharati |
 |:---:|:---:|
 | India's Antarctic research station | India's Antarctic research station |
-
-</div>
 
 ---
 
@@ -123,7 +115,7 @@ Antartica-Research-Dashboard/
 
 ## 🚀 Getting Started
 
-Follow these instructions to set up the project locally.
+Follow these steps to run the project locally.
 
 ### 📋 Prerequisites
 
@@ -133,7 +125,7 @@ Make sure you have installed:
 - Python (3.10 or later)
 - Git
 
-### 1️⃣ Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Sayak-P/Antartica-Research-Dashboard.git
@@ -141,7 +133,7 @@ git clone https://github.com/Sayak-P/Antartica-Research-Dashboard.git
 cd Antartica-Research-Dashboard
 ```
 
-### 2️⃣ Backend Setup (Django)
+### 2. Backend Setup (Django)
 
 Navigate to the backend directory:
 
@@ -149,7 +141,7 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Install dependencies:
+Install Python dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -173,7 +165,7 @@ Backend server:
 http://127.0.0.1:8000/
 ```
 
-### 3️⃣ Frontend Setup (React + Vite)
+### 3. Frontend Setup (React + Vite)
 
 Open a new terminal in the project root.
 
@@ -191,7 +183,7 @@ Add your Gemini API key if required:
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-> ⚠️ Never commit actual API keys or secrets to GitHub.
+**Important:** Never commit actual API keys or secrets to GitHub.
 
 Start the frontend development server:
 
@@ -228,9 +220,7 @@ Run these commands from the project root.
 
 [![Open Live Application](https://img.shields.io/badge/OPEN_LIVE_APPLICATION-0EA5E9?style=for-the-badge&logo=render&logoColor=white)](https://antarctic-digital-twin-ax8d.onrender.com)
 
-**Live Application:**
-
-https://antarctic-digital-twin-ax8d.onrender.com
+**Live Demo:** [antarctic-digital-twin-ax8d.onrender.com](https://antarctic-digital-twin-ax8d.onrender.com)
 
 </div>
 
@@ -240,7 +230,7 @@ https://antarctic-digital-twin-ax8d.onrender.com
 
 The objective of Antarctic Digital Twin is to bring India's Antarctic research stations into a unified digital monitoring environment.
 
-By combining modern web technologies, backend APIs, telemetry visualization, and AI-assisted insights, this project explores how digital platforms can improve the accessibility and understanding of information from remote research stations.
+By combining modern frontend technologies, backend APIs, telemetry visualization, and AI-assisted insights, the project explores how digital platforms can improve the accessibility and understanding of information from remote research stations.
 
 ---
 
