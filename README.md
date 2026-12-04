@@ -18,3 +18,4 @@ View your app in AI Studio: https://ai.studio/apps/d96e3eab-626c-4bf7-b6c4-37579
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+Antarctic Digital Twin Research Dashboard – Project development branch.
