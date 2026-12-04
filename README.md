@@ -9,7 +9,7 @@
 A full-stack digital twin monitoring platform for **Maitri** and **Bharati** — India's research stations in Antarctica.
 
 [![Live Demo](https://img.shields.io/badge/🚀_LIVE_DEMO-Visit_Project-0EA5E9?style=for-the-badge)](https://antarctic-digital-twin-ax8d.onrender.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Sayak-P/Antartica-Research-Dashboard)
+
 
 <br>
 
